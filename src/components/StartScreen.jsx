@@ -22,10 +22,42 @@ function SparkMark() {
       />
       {[18, 40, 62, 84].map((pos) => (
         <g key={pos}>
-          <line x1="34" y1={pos - 30 + 34} x2="20" y2={pos - 30 + 34} stroke="#a9803f" strokeWidth="1.6" opacity="0.6" />
-          <line x1="86" y1={pos - 30 + 34} x2="100" y2={pos - 30 + 34} stroke="#a9803f" strokeWidth="1.6" opacity="0.6" />
-          <line x1={pos - 30 + 34} y1="34" x2={pos - 30 + 34} y2="20" stroke="#a9803f" strokeWidth="1.6" opacity="0.6" />
-          <line x1={pos - 30 + 34} y1="86" x2={pos - 30 + 34} y2="100" stroke="#a9803f" strokeWidth="1.6" opacity="0.6" />
+          <line
+            x1="34"
+            y1={pos - 30 + 34}
+            x2="20"
+            y2={pos - 30 + 34}
+            stroke="#a9803f"
+            strokeWidth="1.6"
+            opacity="0.6"
+          />
+          <line
+            x1="86"
+            y1={pos - 30 + 34}
+            x2="100"
+            y2={pos - 30 + 34}
+            stroke="#a9803f"
+            strokeWidth="1.6"
+            opacity="0.6"
+          />
+          <line
+            x1={pos - 30 + 34}
+            y1="34"
+            x2={pos - 30 + 34}
+            y2="20"
+            stroke="#a9803f"
+            strokeWidth="1.6"
+            opacity="0.6"
+          />
+          <line
+            x1={pos - 30 + 34}
+            y1="86"
+            x2={pos - 30 + 34}
+            y2="100"
+            stroke="#a9803f"
+            strokeWidth="1.6"
+            opacity="0.6"
+          />
         </g>
       ))}
       <g className="origin-center animate-[sparkPulse_2.2s_ease-in-out_infinite]">
@@ -61,12 +93,7 @@ export default function StartScreen({ lang, onChangeLang, onStart, t }) {
         aria-hidden="true"
       />
 
-      <div
-        className="relative z-10 flex justify-between items-start px-5 pt-[calc(1rem+var(--safe-top))]"
-      >
-        <span className="stamp-text text-brass/70 text-[10px] tracking-[0.22em] pt-2">
-          MemQRy
-        </span>
+      <div className="relative z-10 flex justify-end items-center px-5 pt-[calc(1rem+var(--safe-top))]">
         <LanguageSwitcher lang={lang} onChange={onChangeLang} />
       </div>
 
@@ -93,17 +120,7 @@ export default function StartScreen({ lang, onChangeLang, onStart, t }) {
           {t.start}
         </button>
 
-        <p className="font-body text-parchment/55 text-sm mt-7 max-w-xs flex items-center gap-2 justify-center">
-          <svg
-            viewBox="0 0 24 24"
-            className="w-4 h-4 shrink-0 opacity-80"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-          >
-            <rect x="7" y="2.5" width="10" height="19" rx="2" transform="rotate(-14 12 12)" />
-          </svg>
+        <p className="font-body text-parchment/55 text-base mt-7 max-w-xs text-center">
           {t.instructionShort}
         </p>
       </div>

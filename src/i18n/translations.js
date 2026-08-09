@@ -1,9 +1,9 @@
 export const translations = {
   en: {
-    caseFile: "Sabotage Order No. 7",
+    caseFile: "Disable the alarm!",
     title: "Short Circuit",
     tagline:
-      "A live board waits under the panel. Steady your hand, tip the case, and walk the spark from contact A to contact B — bridge the circuit before the alarm catches on.",
+      "Behind the panel lies a dangerous electrical circuit! Hold the device firmly, tilt it gently, and guide the spark between the correct terminals. Complete the circuit before the alarm comes to life! Will you make it in time?",
     instructionShort: "Tilt your phone to steer the spark along the trace.",
     start: "Start the Sabotage",
     permissionTitle: "One Moment, Operative",
@@ -38,11 +38,12 @@ export const translations = {
     langHu: "HU",
   },
   hu: {
-    caseFile: "7. számú szabotázsparancs",
+    caseFile: "Iktasd ki a riasztót!",
     title: "Rövidzárlat",
     tagline:
-      "A panel alatt élő áramkör vár. Tartsd biztos kézzel a készüléket, döntsd finoman, és vezesd a szikrát az A ponttól a B pontig — zárd rövidre az áramkört, mielőtt a riasztó észreveszi.",
-    instructionShort: "Döntsd meg a telefonod, hogy a szikra végighaladjon a vezetéken.",
+      "A panel mögött egy veszélyes áramkör van! Fogd biztosan a készüléket, finoman billentsd meg, és vezesd végig a szikrát a megfelelő pólusok között. Zárd az áramkört, mielőtt a riasztó életre kel! Vajon sikerül időben?",
+    instructionShort:
+      "Döntsd meg a telefonod, hogy a szikra végighaladjon a vezetéken.",
     start: "Szabotázs indítása",
     permissionTitle: "Egy pillanat, ügynök",
     permissionBody:
@@ -79,6 +80,10 @@ export const translations = {
 
 export function detectLanguage() {
   if (typeof navigator === "undefined") return "en";
-  const lang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+  const lang = (
+    navigator.language ||
+    navigator.userLanguage ||
+    "en"
+  ).toLowerCase();
   return lang.startsWith("hu") ? "hu" : "en";
 }
