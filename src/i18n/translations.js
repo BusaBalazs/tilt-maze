@@ -5,7 +5,7 @@ export const translations = {
     tagline:
       "Behind the panel lies a dangerous electrical circuit! Hold the device firmly, tilt it gently, and guide the spark between the correct terminals. Complete the circuit before the alarm comes to life! Will you make it in time?",
     instructionShort: "Tilt your phone to steer the spark along the trace.",
-    start: "Start the Sabotage",
+    start: "Start",
     permissionTitle: "One Moment, Operative",
     permissionBody:
       "This job needs your phone's motion sensors to steady the probe. Grant access so the board responds to your hand.",
@@ -44,7 +44,7 @@ export const translations = {
       "A panel mögött egy veszélyes áramkör van! Fogd biztosan a készüléket, finoman billentsd meg, és vezesd végig a szikrát a megfelelő pólusok között. Zárd az áramkört, mielőtt a riasztó életre kel! Vajon sikerül időben?",
     instructionShort:
       "Döntsd meg a telefonod, hogy a szikra végighaladjon a vezetéken.",
-    start: "Szabotázs indítása",
+    start: "indítása",
     permissionTitle: "Egy pillanat, ügynök",
     permissionBody:
       "Ehhez a munkához szükség van a telefon mozgásérzékelőjére, hogy stabilan tartsd a szondát. Engedélyezd a hozzáférést, hogy a panel reagáljon a kezed mozdulataira.",

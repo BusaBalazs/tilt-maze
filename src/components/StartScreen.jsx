@@ -115,7 +115,7 @@ export default function StartScreen({ lang, onChangeLang, onStart, t }) {
         <button
           type="button"
           onClick={onStart}
-          className="group relative stamp-text text-sm tracking-[0.2em] uppercase text-ink bg-brassLight px-9 py-3.5 rounded-sm border-2 border-brass shadow-[0_4px_0_0_#7a5c34,0_8px_18px_rgba(0,0,0,0.45)] active:translate-y-1 active:shadow-[0_1px_0_0_#7a5c34] transition-all duration-100"
+          className="group relative stamp-text text-base tracking-[0.2em] uppercase text-ink font-bold bg-brassLight px-9 py-3.5 rounded-sm border-2 border-brass shadow-[0_4px_0_0_#7a5c34,0_8px_18px_rgba(0,0,0,0.45)] active:translate-y-1 active:shadow-[0_1px_0_0_#7a5c34] transition-all duration-100 "
         >
           {t.start}
         </button>
