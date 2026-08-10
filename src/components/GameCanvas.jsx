@@ -8,6 +8,7 @@ const GOAL_RADIUS = 0.5; // win once the spark's centre is this close to B
 const HAZARD_RADIUS = 0.4; // fall once the spark's centre is this close to a burnt joint
 const CALIBRATION_MS = 650;
 const FALL_ANIM_MS = 480;
+const COUNTDOWN_MS = 45000; // 45s on the clock before it's game over
 const MAX_DT = 1 / 30; // clamp so a stalled tab doesn't fling the spark
 
 // Same cool blue-grey palette as before -- substrate keeps the dark
@@ -344,13 +345,16 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
   const wonRef = useRef(false);
   const fallStateRef = useRef("playing"); // 'playing' | 'falling' | 'fell'
   const fallStartRef = useRef(0);
+  const gameOverReasonRef = useRef("hazard"); // 'hazard' | 'timeout'
   const calibratingRef = useRef(controlMode === "tilt");
   const weaveRef = useRef(null);
   const needsRebuildRef = useRef(true);
 
   const [calibratingUI, setCalibratingUI] = useState(controlMode === "tilt");
   const [elapsedDisplay, setElapsedDisplay] = useState(0);
+  const [remainingDisplay, setRemainingDisplay] = useState(COUNTDOWN_MS);
   const [fellUI, setFellUI] = useState(false);
+  const [gameOverReason, setGameOverReason] = useState("hazard");
 
   if (!staticLayerRef.current && typeof document !== "undefined") {
     staticLayerRef.current = document.createElement("canvas");
@@ -369,6 +373,7 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
     ball.vy = 0;
     elapsedRef.current = 0;
     setElapsedDisplay(0);
+    setRemainingDisplay(COUNTDOWN_MS);
     fallStateRef.current = "playing";
     setFellUI(false);
 
@@ -402,6 +407,7 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
     const id = setInterval(() => {
       if (!wonRef.current && fallStateRef.current === "playing") {
         setElapsedDisplay(elapsedRef.current);
+        setRemainingDisplay(Math.max(0, COUNTDOWN_MS - elapsedRef.current));
       }
     }, 100);
     return () => clearInterval(id);
@@ -416,11 +422,18 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const cell =
-        Math.floor(Math.min(rect.width / GRID_W, rect.height / GRID_H) * 100) / 100;
+
+      // Prevent the canvas from exceeding the viewport height (avoid overflow)
+      const viewportSafePadding = 120; // px reserved for UI/top/bottom chrome
+      const availableHeight = Math.max(0, Math.min(rect.height, window.innerHeight - viewportSafePadding));
+
+      const cell = Math.floor(
+        Math.min(rect.width / GRID_W, availableHeight / GRID_H) * 100
+      ) / 100;
       const dispW = cell * GRID_W;
       const dispH = cell * GRID_H;
 
+      // Set displayed size but also respect container bounds via max sizes
       canvas.style.width = `${dispW}px`;
       canvas.style.height = `${dispH}px`;
       canvas.width = Math.round(dispW * dpr);
@@ -550,12 +563,21 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
             if (distToHazard < HAZARD_RADIUS) {
               fallStateRef.current = "falling";
               fallStartRef.current = now;
+              gameOverReasonRef.current = "hazard";
               ball.vx = 0;
               ball.vy = 0;
               ball.x = hc.x;
               ball.y = hc.y;
               break;
             }
+          }
+
+          if (fallStateRef.current === "playing" && elapsedRef.current >= COUNTDOWN_MS) {
+            fallStateRef.current = "falling";
+            fallStartRef.current = now;
+            gameOverReasonRef.current = "timeout";
+            ball.vx = 0;
+            ball.vy = 0;
           }
         }
         draw();
@@ -564,6 +586,7 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
         draw(progress);
         if (progress >= 1) {
           fallStateRef.current = "fell";
+          setGameOverReason(gameOverReasonRef.current);
           setFellUI(true);
         }
       } else {
@@ -587,10 +610,12 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
         <canvas
           ref={canvasRef}
           className="rounded-sm shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
+          style={{ maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto" }}
         />
       </div>
       <GameUI
         elapsedMs={elapsedDisplay}
+        remainingMs={remainingDisplay}
         controlMode={controlMode}
         calibrating={calibratingUI}
         t={t}
@@ -599,22 +624,38 @@ export default function GameCanvas({ controller, controlMode, t, onWin }) {
       {fellUI && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-night/80 backdrop-blur-sm px-8">
           <div className="stone-bg border border-brass/30 rounded-sm px-7 py-8 text-center max-w-xs shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
-            <svg
-              viewBox="0 0 48 48"
-              className="w-10 h-10 mx-auto mb-4 text-wax"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              aria-hidden="true"
-            >
-              <path d="M24 5 L44 40 L4 40 Z" strokeLinejoin="round" />
-              <path d="M26 17 L18 27 L24 27 L22 35 L31 24 L25 24 Z" fill="currentColor" stroke="none" />
-            </svg>
+            {gameOverReason === "timeout" ? (
+              <svg
+                viewBox="0 0 48 48"
+                className="w-10 h-10 mx-auto mb-4 text-wax"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="26" r="17" />
+                <path d="M24 16 L24 26 L32 30" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M17 6 L31 6" strokeLinecap="round" />
+                <path d="M24 6 L24 9" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 48 48"
+                className="w-10 h-10 mx-auto mb-4 text-wax"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                aria-hidden="true"
+              >
+                <path d="M24 5 L44 40 L4 40 Z" strokeLinejoin="round" />
+                <path d="M26 17 L18 27 L24 27 L22 35 L31 24 L25 24 Z" fill="currentColor" stroke="none" />
+              </svg>
+            )}
             <h3 className="font-display italic font-bold text-paper text-xl mb-2">
-              {t.fallTitle}
+              {gameOverReason === "timeout" ? t.timeoutTitle : t.fallTitle}
             </h3>
             <p className="font-body text-parchment/85 text-sm leading-relaxed mb-6">
-              {t.fallBody}
+              {gameOverReason === "timeout" ? t.timeoutBody : t.fallBody}
             </p>
             <button
               type="button"
