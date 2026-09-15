@@ -8,7 +8,7 @@ const GOAL_RADIUS = 0.5; // win once the spark's centre is this close to B
 const HAZARD_RADIUS = 0.4; // fall once the spark's centre is this close to a burnt joint
 const CALIBRATION_MS = 650;
 const FALL_ANIM_MS = 480;
-const COUNTDOWN_MS = 45000; // 45s on the clock before it's game over
+const COUNTDOWN_MS = 90000; // 45s on the clock before it's game over
 const MAX_DT = 1 / 30; // clamp so a stalled tab doesn't fling the spark
 
 // Same cool blue-grey palette as before -- substrate keeps the dark
